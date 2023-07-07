@@ -3,7 +3,9 @@ Hello! This is where I'll document my experience and work of the GSoC 2023 proje
 
 ## A quick introduction  
 
-So before we begin, let's first understand the point of this project. Data-to-text generation is a problem in NLP which, as the name suggests, is about generation natural, unstructured text from "data", generally some form of structured input. In our case, we want to generate text based on RDF triples. In a more general sense, this can be thought of as generating text from knowledge graphs. Why is this important? It allows us to rapidly generate informative texts by leveraging existing resources, potentially mitigating the necessity of expensive human labour. The multilingual aspect of the problem statement is particularly notable here, as it can allow us to utilize resources available in high-resource languages like English to generate content for low-resource languages, like say Telugu or Irish. 
+So before we begin, let's first understand the point of this project. Data-to-text generation is a problem in NLP which, as the name suggests, is about generation natural, unstructured text from "data", generally some form of structured input. In our case, we want to generate text based on RDF triples. In a more general sense, this can be thought of as generating text from knowledge graphs. Why is this important? It allows us to rapidly generate informative texts by leveraging existing resources, potentially mitigating the necessity of expensive human labour. The multilingual aspect of the problem statement is particularly notable here, as it can allow us to utilize resources available in high-resource languages like English to generate content for low-resource languages, like say Telugu or Irish.   
+
+![RDF-to-Text, from NABU ](https://github.com/aditya-hari/rdf-to-text/blob/main/wiki/rdf_to_text.png)
 
 
 ## The plan  
