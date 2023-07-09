@@ -1,13 +1,16 @@
 This week's blog will focus purely on the data augmentation phase. Last week, I said that we are done with the preliminaries for starting the two-stage alignment process. I am now done with it for the toy dataset. The samples generated can be found [here](https://docs.google.com/spreadsheets/d/1guSS1ZuIFIepilZygxC98qGvyZ70fZUta2t2bFfbppE/edit?usp=sharing).  
- 
+
+## Insights   
 There are a few key takeaways from this. First, the semantic scores weren't very useful. The issue I find with them is that empirically they aren't discriminating enough i.e the similarity scores for facts-sentence pairs that seem related aren't really that different from fact-sentence pairs that are completely random. This renders them difficult to use for our purpose. Discussing this with Nikit lead to the development of new way to approach this, which I will discuss later. The next takeaway is that the pairs generated right now (which use only  the syntactic scores for the first alignment step) contain not only a lot of false positives, but also examples which while correct can't really be used for our purpose. Let's run through some examples  
  
 - Malta, Paraíba-subdivision-Northeast Region, Brazil; Malta is a municipality in the state of Paraíba in the Northeast Region of Brazil.   
 This is an example of the kind of alignment we want. It reports only what the fact encodes.   
 - Arsenal F.C.-manager-Mikel Arteta; On 20 December 2019, Arsenal appointed former club captain Mikel Arteta as the new head coach. 
 This is an example of a poor quality alignment. By the constraints of our process - identifying facts entailed by sentences - this is perfectly file. But clearly, you cannot expect a generation model to generate high quality texts when the text contains so much information that cannot reasonably be inferred from the given facts.  
+To tackle this problem, I will experiment with inverting the premise-hypothesis pairs fed to the NLI model. 
 
-To tackle this problem, I will experiment with inverting the premise-hypothesis pairs fed to the NLI model. Tackling the problem of semantic similarity however will require more thought. Here's the process I have formulated so far, that is currently WIP as far as implementation goes 
+## Semantic Similarity  
+Tackling the problem of semantic similarity however will require more thought. Here's the process I have formulated so far based on discussions with my mentors, that is currently WIP as far as implementation goes 
 
 1. A possible reason for why the semantic similarity for all fact-sentence pairs is that  the encoder used doesn't really know how to deal with facts. They represent a form of structured data that are wholly different from unstructured, free-form texts. So, why not train a model that knows only this structured data? This will require creating a corpus that is a reasonable approximation of the kind of facts you would find in the wild, which takes us to step 2  
 2. So, the corpus. For restricting the process to a limited number of high quality properties, we will use only properties from DBpedia's ontology. Great, so let's collect all ontology for all entities and get started with pretraining tasks? Not quite. Any downstream tasks requiring RDF-triples will presumably require getting encodings for not just individual facts, but a set of facts. A simple way of dealing with this could be to just aggregate the embeddings of all facts in the set and treat that as the fact representation. Another way could to be include such examples in the training corpora. We will proceed with the latter by randomly generating combination of facts separated by a unique separator token <TSP>, as used in WebNLG   
