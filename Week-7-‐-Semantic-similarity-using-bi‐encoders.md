@@ -9,7 +9,7 @@ In my experiments, I found KNN with k=3 to perform the best, and in the subseque
 
 ## Evaluation Results  
 
-I experimented with several models and techniques for this approach. Starting with a off-the-shelf model, we experiment with continued pretraining on the RDF corpus, and fine-tuning on the contrastive learning task. The results are enlisted the table below -   
+I experimented with several models and techniques for this approach. Starting with an off-the-shelf model, we experiment with continued pretraining on the RDF corpus, and fine-tuning on the contrastive learning task. The results are enlisted the table below -   
 
  
 | Model   | Pretrained | Finetuned | F1   |
