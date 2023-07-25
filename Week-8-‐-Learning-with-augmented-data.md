@@ -42,7 +42,7 @@ For a sanity check, this process should give a high, positive score to the trust
 | trusted   | ga       | 1.871  | 0.776 | 1.000     |
 | trusted   | de       | 1.783  | 0.665 | 1.000     |
 
-## Annealed training 
+### Annealed training 
 This is a kind of curriculum learning in which the model is iteratively exposed to samples with lower noise, starting with noisy data and ending with the highest quality samples. In the first pass, the model is exposed to the complete extended dataset. The percent of noisy data is then decreased to top 50% of the extended dataset, then 25% and then finally to only the samples with no noise (i.e positive difference) 
 We use the mT5-model to test our approach. The results after every pass are listed below -  
 
