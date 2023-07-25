@@ -52,7 +52,7 @@ We use the mT5-model to test our approach. The results after every pass are list
 | 100%                             | 20.68 | 18.07 | 5.02 |
 | 50%                              | 20.84 | 17.83 | 4.83 |
 | 25%                              | 21.40 | 18.12 | 4.93 |
-| 0%                               |       |       |      |
+| 0%                               | 21.69 | 18.13 | 4.98  |
 | Only trusted data (non-annealed) | 20.75 | 17.17 | 5.04 | 
 
 As can be seen, the approach results in better results.   
