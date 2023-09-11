@@ -1,6 +1,6 @@
 Hello!  
 
-With the experiments getting rapidly wrapped up, the focus for the last few weeks will be on documenting and organizing the code such that it can be reused by anyone interested, and perhaps built upon in the future without re-inventing the wheel. Parallelly, I am working on a reporting documenting the complete process from start to finish.    
+With the experiments getting rapidly wrapped up, the focus for the last few weeks will be on documenting and organizing the code such that it can be reused by anyone interested, and perhaps built upon in the future without re-inventing the wheel. Parallelly, I am working on a final report documenting the complete process from start to finish.    
 This week, I will be discussing the code which is nearing its complete state. I have created a new repository for the final code, since the pieces in this repository are quite fragmented and difficult to parse and use. The new repository can be found [here]()  
 
 ```
