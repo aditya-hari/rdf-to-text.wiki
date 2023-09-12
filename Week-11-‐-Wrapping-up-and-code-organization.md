@@ -51,10 +51,33 @@ This is first stage of alignment, in which semantic and syntactic similarity sco
 ```get_similarity.py``` is used to then score the sentences according to their syntactic and semantic similarity, and ```get_candidates.py``` is finally used to generate the candidates based on the scores and the KNN classifier.  
 
 ### stage-ii 
+```
+├── stage-ii
+|  ├── run_xnli.py
+|  └── merge_entailments.py 
+```
+The second stage of the alignment process is responsible for candidate selection based on the candidates generated in the first stage. ```run_xnli.py``` is used to classifiy fact-sentence pairs as entailments. ```merge_entailments.py``` is then used to merge all the entailing facts pertaining to a single sentence to create the final fact-sentence pair.   
 
 ## Training PLMs
+```
+├── training_plms
+|  ├── scoring.py
+|  ├── train_annealing.py
+|  └── train_vanilla_model.py
+``` 
+Studying the performance of pretrained language models (PLMs) has been a major focus of this project, and this section contains the code used for this process.  
+```train_vanilla_model.py``` is used to train a PLM using Hugginface's trainer API. Training in an iterative manner in which noiser samples are annealed as the training progresses was also explored in this project, and ```train_annealing.py``` contains the custom training loop used for this. Note that this requires the samples to be scored according to the difference in their probability according to a noisy model and a denoised model, which is done through ```scoring.py``` 
 
 ## Other Baselines 
+```
+├── other_baselines
+|  ├── nabu
+|  └── translate_test
+|  |   ├── nllb_training.py
+|  |   └── nllb_inference.py 
+```  
+This contains the code used for the different baselines explored.  
+```nabu``` contains the code used to train the NABU model put forward by the previous iteration of this project under DBpedia.  
+```translate_test``` contains a simple baseline based on machine translation. First, an MT-model is finetuned on the domain using ```nllb_training.py```, and then finetuned on the task using ```nllb_training.py```  
 
-## Data 
  
